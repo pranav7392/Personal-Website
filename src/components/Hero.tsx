@@ -10,7 +10,8 @@ const Hero = () => {
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
   const imagesRef = useRef<HTMLImageElement[]>([]);
-  const lastScrollY = useRef(0);
+  const rafRef = useRef<number | undefined>(undefined);
+  const targetFrameRef = useRef(0);
 
   // Preload all images
   useEffect(() => {
@@ -44,22 +45,62 @@ const Hero = () => {
     imagesRef.current = images;
   }, []);
 
-  // Handle scroll-based frame animation
+  // Smooth frame interpolation using requestAnimationFrame
   useEffect(() => {
     if (!imagesLoaded) return;
 
+    const smoothAnimate = () => {
+      setCurrentFrame((prevFrame) => {
+        const diff = targetFrameRef.current - prevFrame;
+        // Smooth interpolation with easing
+        const step = diff * 0.15; // Adjust this value for smoothness (0.1-0.2 works well)
+        
+        if (Math.abs(diff) < 0.5) {
+          return targetFrameRef.current;
+        }
+        
+        return prevFrame + step;
+      });
+
+      rafRef.current = requestAnimationFrame(smoothAnimate);
+    };
+
+    rafRef.current = requestAnimationFrame(smoothAnimate);
+
+    return () => {
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, [imagesLoaded]);
+
+  // Handle scroll-based frame animation with smooth calculation
+  useEffect(() => {
+    if (!imagesLoaded) return;
+
+    let ticking = false;
+
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      // Extend the scroll range to cover hero + about section
-      // This makes the animation complete when reaching the about section
-      const maxScroll = window.innerHeight * 2; // Double the viewport height
-      const scrollProgress = Math.min(scrollY / maxScroll, 1);
-      
-      // Calculate frame based on scroll progress
-      const targetFrame = Math.floor(scrollProgress * (TOTAL_FRAMES - 1));
-      
-      setCurrentFrame(targetFrame);
-      lastScrollY.current = scrollY;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          // Extend the scroll range to cover hero + about section
+          // This makes the animation complete when reaching the about section
+          const maxScroll = window.innerHeight * 2; // Double the viewport height
+          
+          // Use easing function for smoother scroll progress
+          const rawProgress = Math.min(scrollY / maxScroll, 1);
+          const easedProgress = rawProgress; // Linear for now, can add easing if needed
+          
+          // Calculate target frame based on scroll progress
+          const targetFrame = easedProgress * (TOTAL_FRAMES - 1);
+          targetFrameRef.current = targetFrame;
+          
+          ticking = false;
+        });
+
+        ticking = true;
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -67,7 +108,7 @@ const Hero = () => {
   }, [imagesLoaded]);
 
   const getFrameUrl = (frameIndex: number) => {
-    const frameNumber = String(frameIndex).padStart(3, '0');
+    const frameNumber = String(Math.floor(frameIndex)).padStart(3, '0');
     return `${BASE_URL}/frame_${frameNumber}_delay-0.042s.webp`;
   };
 
@@ -93,6 +134,10 @@ const Hero = () => {
               src={getFrameUrl(currentFrame)}
               alt="Hero animation"
               className="w-full h-full object-cover"
+              style={{ 
+                willChange: 'transform',
+                transform: 'translateZ(0)', // Hardware acceleration
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/90" />
           </div>
