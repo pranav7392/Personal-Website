@@ -123,11 +123,11 @@ const Contact = () => {
                   <span>Call Now</span>
                 </a>
                 <a 
-                  href="mailto:hello@jspark.studio" 
+                  href="mailto:jspark.itservices@gmail.com" 
                   className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors"
                 >
                   <Mail className="w-5 h-5" />
-                  <span>Email Us</span>
+                  <span>jspark.itservices@gmail.com</span>
                 </a>
               </div>
             </div>

@@ -22,6 +22,12 @@ const Footer = () => {
             <p className="text-muted-foreground">
               Creating beautiful, affordable websites for local businesses.
             </p>
+            <a 
+              href="mailto:jspark.itservices@gmail.com"
+              className="text-muted-foreground hover:text-primary transition-colors block"
+            >
+              jspark.itservices@gmail.com
+            </a>
           </div>
 
           {/* Navigation */}
