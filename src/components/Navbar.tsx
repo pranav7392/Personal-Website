@@ -55,7 +55,7 @@ const Navbar = () => {
             onClick={() => scrollToSection('home')}
             className="text-2xl font-bold hover:text-primary transition-colors"
           >
-            JSPARK <span className="text-primary">Studio</span>
+            JSParK <span className="text-primary">Studio</span>
           </button>
 
           {/* Desktop Navigation */}
@@ -94,7 +94,7 @@ const Navbar = () => {
                   onClick={() => scrollToSection('home')}
                   className="text-2xl font-bold hover:text-primary transition-colors text-left"
                 >
-                  JSPARK <span className="text-primary">Studio</span>
+                  JSParK <span className="text-primary">Studio</span>
                 </button>
                 {navLinks.map((link) => (
                   <button

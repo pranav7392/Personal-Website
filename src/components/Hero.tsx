@@ -154,7 +154,7 @@ const Hero = () => {
 
           {/* Main Title */}
           <h1 className="text-6xl xl:text-8xl font-bold leading-tight animate-fade-in-up">
-            JSPARK /<br />
+            JSParK /<br />
             <span className="text-primary">Web Studio</span>
           </h1>
 
