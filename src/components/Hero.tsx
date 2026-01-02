@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
-import { Instagram, Facebook, Globe } from 'lucide-react';
+import { Instagram, Facebook, Globe, ArrowDown } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const TOTAL_FRAMES = 192;
 const BASE_URL = 'https://hxploknarcmdudyshucc.supabase.co/storage/v1/object/public/Webp%20Sequence/ezgif-split';
@@ -68,8 +69,13 @@ const Hero = () => {
     return `${BASE_URL}/frame_${frameNumber}_delay-0.042s.webp`;
   };
 
+  const scrollToAbout = () => {
+    const aboutSection = document.getElementById('about');
+    aboutSection?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Parallax Background */}
       <div className="absolute inset-0 z-0">
         {!imagesLoaded ? (
@@ -86,79 +92,112 @@ const Hero = () => {
               alt="Hero animation"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/40 to-background" />
+            <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/90" />
           </div>
         )}
       </div>
 
-      {/* Content */}
+      {/* Content Overlay */}
       <div className="relative z-10 container mx-auto px-4 py-20">
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 items-center">
-          {/* Left Side */}
-          <div className="space-y-8">
-            <p className="text-primary text-sm font-semibold tracking-wider uppercase">
-              Creative websites for local businesses
-            </p>
-            <h1 className="text-5xl xl:text-7xl font-bold leading-tight">
-              JSPARK /<br />
-              <span className="text-primary">Web Studio</span>
-            </h1>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-              <div className="space-y-1">
-                <span className="text-primary font-mono text-sm">#01</span>
-                <p className="text-foreground font-medium">Local Business Websites</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-primary font-mono text-sm">#02</span>
-                <p className="text-foreground font-medium">Creative Visual Design</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-primary font-mono text-sm">#03</span>
-                <p className="text-foreground font-medium">Mobile-Friendly Layouts</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-primary font-mono text-sm">#04</span>
-                <p className="text-foreground font-medium">Affordable Pricing</p>
-              </div>
+        <div className="max-w-5xl mx-auto text-center space-y-8">
+          {/* Small intro line */}
+          <p className="text-primary text-sm font-semibold tracking-wider uppercase animate-fade-in">
+            Creative websites for local businesses
+          </p>
+
+          {/* Main Title */}
+          <h1 className="text-6xl xl:text-8xl font-bold leading-tight animate-fade-in-up">
+            JSPARK /<br />
+            <span className="text-primary">Web Studio</span>
+          </h1>
+
+          {/* Subheadline */}
+          <h2 className="text-2xl xl:text-3xl font-semibold leading-tight text-foreground/90 max-w-3xl mx-auto animate-fade-in-up">
+            Beautiful Websites That Help Local Businesses Get More Customers
+          </h2>
+
+          {/* Supporting paragraph */}
+          <p className="text-lg xl:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto animate-fade-in-up">
+            We design modern, affordable websites for local businesses — helping you stand out, 
+            build trust, and get more calls, bookings, and inquiries online.
+          </p>
+
+          {/* Service highlights row */}
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-6 pt-8 max-w-4xl mx-auto animate-fade-in-up">
+            <div className="space-y-2 text-center">
+              <span className="text-primary font-mono text-sm font-bold">#01</span>
+              <p className="text-foreground font-medium text-sm xl:text-base">Local Business Websites</p>
+            </div>
+            <div className="space-y-2 text-center">
+              <span className="text-primary font-mono text-sm font-bold">#02</span>
+              <p className="text-foreground font-medium text-sm xl:text-base">Creative Visual Design</p>
+            </div>
+            <div className="space-y-2 text-center">
+              <span className="text-primary font-mono text-sm font-bold">#03</span>
+              <p className="text-foreground font-medium text-sm xl:text-base">Mobile-Friendly Layouts</p>
+            </div>
+            <div className="space-y-2 text-center">
+              <span className="text-primary font-mono text-sm font-bold">#04</span>
+              <p className="text-foreground font-medium text-sm xl:text-base">Affordable Pricing</p>
             </div>
           </div>
 
-          {/* Right Side */}
-          <div className="space-y-6">
-            <h2 className="text-3xl xl:text-4xl font-bold leading-tight">
-              Beautiful Websites That Help Local Businesses Get More Customers.
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We design modern, affordable websites for local businesses — helping you stand out, 
-              build trust, and get more calls, bookings, and inquiries online.
-            </p>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8 animate-fade-in-up">
+            <Button 
+              size="lg" 
+              className="text-lg px-8"
+              onClick={() => {
+                const contactSection = document.getElementById('contact');
+                contactSection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Get Started
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="text-lg px-8"
+              onClick={scrollToAbout}
+            >
+              Learn More
+            </Button>
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex gap-6 justify-center pt-8 animate-fade-in">
+            <a 
+              href="#" 
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Instagram"
+            >
+              <Instagram className="w-6 h-6" />
+            </a>
+            <a 
+              href="#" 
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Facebook"
+            >
+              <Facebook className="w-6 h-6" />
+            </a>
+            <a 
+              href="#" 
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Google Business"
+            >
+              <Globe className="w-6 h-6" />
+            </a>
           </div>
         </div>
 
-        {/* Social Icons */}
-        <div className="flex gap-6 mt-16 justify-center xl:justify-start">
-          <a 
-            href="#" 
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Instagram"
-          >
-            <Instagram className="w-6 h-6" />
-          </a>
-          <a 
-            href="#" 
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Facebook"
-          >
-            <Facebook className="w-6 h-6" />
-          </a>
-          <a 
-            href="#" 
-            className="text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Google Business"
-          >
-            <Globe className="w-6 h-6" />
-          </a>
-        </div>
+        {/* Scroll Indicator */}
+        <button
+          onClick={scrollToAbout}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
+          aria-label="Scroll down"
+        >
+          <ArrowDown className="w-8 h-8 text-primary" />
+        </button>
       </div>
     </section>
   );

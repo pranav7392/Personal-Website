@@ -23,6 +23,11 @@
   - [x] Create Home page component
   - [x] Update routes.tsx
 - [x] Step 6: Run lint and fix all issues (Completed)
+- [x] Step 7: Update Navbar and Hero Section (Completed)
+  - [x] Create fixed navbar with rounded corners, faint white outline, and 70% opacity with blur effect
+  - [x] Update hero section with centered title overlay on parallax animation
+  - [x] Add fade-in animations for hero content
+  - [x] Add CTA buttons and scroll indicator to hero
 
 ## Notes
 - Single-page parallax design, no routing needed
@@ -34,3 +39,5 @@
 - Contact form data stored in Supabase
 - All components created and integrated successfully
 - Lint passed with no errors
+- Navbar: Fixed position with backdrop blur, rounded corners, 70% opacity
+- Hero: Centered overlay layout with title, subheadline, service highlights, CTA buttons, and scroll indicator
