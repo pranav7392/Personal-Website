@@ -17,7 +17,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold">
-              JSPARK <span className="text-primary">Studio</span>
+              JSParK <span className="text-primary">Studio</span>
             </h3>
             <p className="text-muted-foreground">
               Creating beautiful, affordable websites for local businesses.
@@ -92,7 +92,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="pt-8 border-t border-border text-center text-muted-foreground">
-          <p>&copy; 2025 JSPARK Web Studio. All rights reserved.</p>
+          <p>&copy; 2025 JSParK Web Studio. All rights reserved.</p>
         </div>
       </div>
     </footer>
