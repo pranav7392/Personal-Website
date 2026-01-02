@@ -50,10 +50,12 @@ const Hero = () => {
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const maxScroll = window.innerHeight;
+      // Extend the scroll range to cover hero + about section
+      // This makes the animation complete when reaching the about section
+      const maxScroll = window.innerHeight * 2; // Double the viewport height
       const scrollProgress = Math.min(scrollY / maxScroll, 1);
       
-      // Calculate frame based on scroll direction
+      // Calculate frame based on scroll progress
       const targetFrame = Math.floor(scrollProgress * (TOTAL_FRAMES - 1));
       
       setCurrentFrame(targetFrame);
@@ -75,9 +77,9 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Parallax Background */}
-      <div className="absolute inset-0 z-0">
+    <section id="home" className="relative min-h-[200vh] flex items-start justify-center overflow-hidden">
+      {/* Parallax Background - Fixed position */}
+      <div className="fixed inset-0 z-0">
         {!imagesLoaded ? (
           <div className="w-full h-full flex items-center justify-center bg-background">
             <div className="text-center">
@@ -98,8 +100,8 @@ const Hero = () => {
       </div>
 
       {/* Content Overlay */}
-      <div className="relative z-10 container mx-auto px-4 py-20">
-        <div className="max-w-5xl mx-auto text-center space-y-8">
+      <div className="relative z-10 container mx-auto px-4 py-20 min-h-screen flex items-center">
+        <div className="max-w-5xl mx-auto text-center space-y-8 w-full">
           {/* Small intro line */}
           <p className="text-primary text-sm font-semibold tracking-wider uppercase animate-fade-in">
             Creative websites for local businesses

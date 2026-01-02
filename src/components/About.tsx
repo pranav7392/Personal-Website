@@ -10,7 +10,7 @@ const About = () => {
   ];
 
   return (
-    <section className="py-24 bg-background">
+    <section className="relative z-10 py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <h2 className="text-4xl xl:text-5xl font-bold">

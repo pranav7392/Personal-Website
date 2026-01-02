@@ -35,7 +35,7 @@ const Services = () => {
   ];
 
   return (
-    <section className="py-24 bg-secondary/30">
+    <section className="relative z-10 py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
         <div className="text-center space-y-4 mb-16">
           <h2 className="text-4xl xl:text-5xl font-bold">

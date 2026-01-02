@@ -2,32 +2,18 @@
 
 ## Plan
 - [x] Step 1: Read key configuration and example files (Completed)
-  - [x] Read examples/src/index.css for design system
-  - [x] Read examples/src/pages/Index.tsx for structure pattern
-  - [x] Read src/index.css for current theme
 - [x] Step 2: Initialize Supabase and create database schema (Completed)
-  - [x] Initialize Supabase
-  - [x] Create inquiries table for contact form submissions
 - [x] Step 3: Configure color theme (Completed)
-  - [x] Update src/index.css with warm orange/gold accent colors
 - [x] Step 4: Create all section components (Completed)
-  - [x] Hero section with WebP parallax animation (192 frames)
-  - [x] About JSPARK section
-  - [x] Services section (6 service cards)
-  - [x] Pricing section (3 packages)
-  - [x] Testimonials section
-  - [x] Contact/Inquiry form section
-  - [x] Final CTA section
-  - [x] Footer component
 - [x] Step 5: Create main homepage and integrate all sections (Completed)
-  - [x] Create Home page component
-  - [x] Update routes.tsx
 - [x] Step 6: Run lint and fix all issues (Completed)
 - [x] Step 7: Update Navbar and Hero Section (Completed)
-  - [x] Create fixed navbar with rounded corners, faint white outline, and 70% opacity with blur effect
-  - [x] Update hero section with centered title overlay on parallax animation
-  - [x] Add fade-in animations for hero content
-  - [x] Add CTA buttons and scroll indicator to hero
+- [x] Step 8: Add email address jspark.itservices@gmail.com (Completed)
+- [x] Step 9: Extend parallax animation to complete all 192 frames (Completed)
+  - [x] Update scroll calculation to span 2x viewport height
+  - [x] Make parallax background fixed position
+  - [x] Extend hero section height to 200vh
+  - [x] Add relative z-index to all sections for proper layering
 
 ## Notes
 - Single-page parallax design, no routing needed
@@ -41,3 +27,6 @@
 - Lint passed with no errors
 - Navbar: Fixed position with backdrop blur, rounded corners, 70% opacity
 - Hero: Centered overlay layout with title, subheadline, service highlights, CTA buttons, and scroll indicator
+- Email: jspark.itservices@gmail.com added to Contact and Footer
+- Parallax: Now completes all 192 frames by the time user scrolls to About section (2x viewport height)
+- Fixed background ensures parallax stays visible while scrolling through hero and into about section
