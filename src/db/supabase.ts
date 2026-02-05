@@ -4,5 +4,8 @@
             const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
             const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+            if (!supabaseUrl) console.error('VITE_SUPABASE_URL is not set');
+            if (!supabaseAnonKey) console.error('VITE_SUPABASE_ANON_KEY is not set');
+
             export const supabase = createClient(supabaseUrl, supabaseAnonKey);
             

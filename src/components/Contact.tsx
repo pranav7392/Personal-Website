@@ -62,10 +62,11 @@ const Contact = () => {
         description: "We'll get back to you within 24 hours.",
       });
       form.reset();
-    } catch (error) {
+    } catch (error: any) {
+      console.error('submitInquiry error', error);
       toast({
         title: 'Error',
-        description: 'Failed to submit inquiry. Please try again.',
+        description: error?.message ? `Failed to submit inquiry: ${error.message}` : 'Failed to submit inquiry. Please try again.',
         variant: 'destructive',
       });
     } finally {
